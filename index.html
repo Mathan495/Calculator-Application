@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Calculator Application</title>
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            background: #f0f0f0;
+            color: white;
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-content: center;
+        }
+        .Calculator{
+            margin-top: 80px;
+            background: #fff;
+            color: black;
+            padding: 26px;
+            border-radius: 10px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+            width: 270px;
+        }
+        #display{
+            width: 255px;
+            height: 50px;
+            margin-bottom: 10px;
+            font-size: 26px;
+            text-align: right;
+            padding-right: 10px;
+        }
+        .buttons{
+            display: grid;
+            grid-template-columns: 60px 60px 60px 60px;
+            gap: 10px;
+        }
+        button{
+            height: 60px;
+            font-size: 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover{
+            background: #ddd;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="Calculator">   
+        <h1>Mini Calculator Application</h1> 
+        <input type="text" placeholder="Enter Value" id="display">
+        <div class="buttons">
+            <button class="num">7</button>
+            <button class="num">8</button>
+            <button class="num">9</button>
+            <button class="opr">/</button>
+            <button class="num">4</button>
+            <button class="num">5</button>
+            <button class="num">6</button>
+            <button class="opr">*</button>
+            <button class="num">1</button>
+            <button class="num">2</button>
+            <button class="num">3</button>
+            <button class="opr">-</button>
+            <button class="num">0</button>
+            <button class="clear">C</button>
+            <button class="equal">=</button>
+            <button class="opr">+</button>
+        </div>
+    </div>
+</body>
+<script>
+    var nums = document.querySelectorAll(".num")
+    var disp = document.getElementById("display")
+    var operator = document.querySelectorAll(".opr")
+    const cler = document.querySelector(".clear")
+    const eql = document.querySelector(".equal")
+
+    nums.forEach(number => {
+        number.addEventListener('click',() => {
+            disp.value += number.textContent;
+        })
+    })
+    operator.forEach(op => {
+        op.addEventListener("click",() => {
+            disp.value += op.textContent;
+        })
+    })
+    cler.addEventListener("click",() =>{
+        disp.value = '';
+    })
+    eql.addEventListener("click",() => {
+        try{
+            disp.value = eval(disp.value)
+        }
+        catch{
+            disp.value = 'Error'
+        }
+    })
+</script>
+</html>
